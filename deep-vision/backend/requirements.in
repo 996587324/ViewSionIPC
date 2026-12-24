@@ -1,0 +1,30 @@
+# Direct dependencies pinned to the versions verified in the development environment.
+ultralytics==8.4.184
+opencv-python==5.0.0.93
+numpy==2.5.4
+matplotlib==3.11.2
+torch==2.14.1
+torchvision==0.29.1
+fastapi==0.139.0
+uvicorn==0.50.0
+python-multipart==0.0.32
+aiofiles==25.1.0
+pandas==2.3.3
+pillow==12.3.0
+pydantic==2.13.4
+websockets==17.3
+pyyaml==6.0.3
+psutil==7.2.2
+# Required by Ultralytics tracking in realtime and grid inference.
+lap==0.5.14
+pymssql==2.4.6
+PyJWT==2.15.1
+paho-mqtt==2.1.0
+
+# ONNX exports are installed at build time, never fetched by a running worker.
+onnx>=1.16,<2
+onnxruntime>=1.18,<2
+onnxslim>=0.1,<1
+
+# Training report PDF export (Chinese CID font; no desktop Office dependency).
+reportlab==4.5.1

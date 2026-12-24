@@ -1,0 +1,42 @@
+{
+  "name": "yolo-detection-system",
+  "version": "1.0.0",
+  "description": "Complete YOLO Object Detection System with Web Interface",
+  "main": "backend/start_api.py",
+  "scripts": {
+    "start": "./scripts/start_all.sh",
+    "start:backend": "./scripts/start_backend.sh",
+    "start:backend:win": "powershell -NoProfile -File ./scripts/start_backend.ps1",
+    "stop:backend:win": "powershell -NoProfile -File ./scripts/start_backend.ps1 -Action stop",
+    "restart:backend:win": "powershell -NoProfile -File ./scripts/start_backend.ps1 -Action restart",
+    "start:frontend": "./scripts/start_frontend.sh",
+    "install:all": "cd backend && pip install -r requirements.txt && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "yolo",
+    "object-detection",
+    "machine-learning",
+    "computer-vision",
+    "vue.js",
+    "fastapi",
+    "ultralytics"
+  ],
+  "author": "YOLO Detection Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/yolo-detection-system"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "python": ">=3.12.0"
+  },
+  "devDependencies": {},
+  "directories": {
+    "backend": "./backend",
+    "frontend": "./frontend",
+    "scripts": "./scripts"
+  },
+  "private": true
+}

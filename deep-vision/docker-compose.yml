@@ -1,0 +1,83 @@
+x-backend: &backend
+  build:
+    context: ./backend
+  image: deep-vision-backend:local
+  init: true
+  volumes:
+    - ./data/datasets:/app/datasets
+    - ./data/models:/app/models
+    - ./data/exports:/app/exports
+    - ./data/runs:/app/runs
+    - ./data/static:/app/static
+    - ./data/temp:/app/temp
+    - ./data/state:/app/state
+    - ./data/edge:/app/edge
+  environment: &environment
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    VIDEO_ALLOWED_HOSTS: ${VIDEO_ALLOWED_HOSTS:-}
+    MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-104857600}
+    MAX_DATASET_UPLOAD_BYTES: ${MAX_DATASET_UPLOAD_BYTES:-5368709120}
+    MAX_EXTRACT_BYTES: ${MAX_EXTRACT_BYTES:-21474836480}
+    MAX_EXTRACT_ENTRIES: ${MAX_EXTRACT_ENTRIES:-200000}
+    MAX_CACHED_MODELS: ${MAX_CACHED_MODELS:-2}
+    MAX_VIDEO_SESSIONS: ${MAX_VIDEO_SESSIONS:-9}
+    INFERENCE_THREADS: ${INFERENCE_THREADS:-2}
+    TASK_TIMEOUT_SECONDS: ${TASK_TIMEOUT_SECONDS:-86400}
+    DATABASE_PATH: /app/state/platform.db
+    PYTHONUNBUFFERED: '1'
+    OMP_NUM_THREADS: '2'
+    MKL_NUM_THREADS: '2'
+    MPLCONFIGDIR: /app/temp/matplotlib
+    YOLO_CONFIG_DIR: /app/state/ultralytics
+    YOLO_AUTOINSTALL: 'false'
+  restart: unless-stopped
+  stop_grace_period: 30s
+  security_opt:
+    - no-new-privileges:true
+  networks: [yolo-network]
+
+services:
+  backend:
+    <<: *backend
+    environment:
+      <<: *environment
+    ports: ['127.0.0.1:8000:8000']
+    mem_limit: 4g
+    cpus: 2.0
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8000/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  worker:
+    <<: *backend
+    command: ['python', 'compute_worker.py']
+    mem_limit: 8g
+    cpus: 4.0
+    healthcheck:
+      test: ['CMD', 'python', 'worker_health.py']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    build: ./frontend
+    ports: ['3000:3000']
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://localhost:3000']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [yolo-network]
+
+networks:
+  yolo-network:
+    driver: bridge

@@ -1,0 +1,2 @@
+# Optional local CPU/ONNX OCR; base runtime dependencies remain in requirements.txt.
+rapidocr==3.9.2

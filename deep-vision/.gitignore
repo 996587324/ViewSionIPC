@@ -1,0 +1,72 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+*.egg
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build / Runtime logs
+*.log
+logs/
+tmp/
+temp/
+
+# ML / Training / Inference outputs
+runs/
+backend/runs/
+data/runs/
+backend/static/results/
+data/static/results/
+
+# Local data artifacts
+data/uploads/
+data/cache/
+
+
+# Deployment secrets and platform database
+.env
+backend/state/
+data/state/
+*.db-wal
+*.db-shm
+
+# Runtime models and local service data
+data/models/
+backend/models/
+backend/datasets/
+backend/exports/
+backend/static/frames/
+backend/static/videos/
+backend/edge/
+data/edge/

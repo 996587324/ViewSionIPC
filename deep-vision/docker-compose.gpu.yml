@@ -1,0 +1,6 @@
+# Apply explicitly: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+services:
+  backend:
+    gpus: all
+  worker:
+    gpus: all

@@ -1,0 +1,7 @@
+{
+  "max_pixels": 64000000,
+  "max_bytes": 67108864,
+  "max_side": 20000,
+  "preview_side": 1600,
+  "decode_concurrency": 1
+}

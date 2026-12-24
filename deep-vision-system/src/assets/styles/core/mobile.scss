@@ -1,0 +1,250 @@
+// 手机端保留原后台的路由和权限，仅调整空间、触控目标与局部滚动。
+@media screen and (width <= 800px) {
+  .el-dialog {
+    max-width: calc(100vw - 24px);
+  }
+}
+@media screen and (width <= 640px) {
+  .app-layout {
+    min-height: 100dvh;
+    #app-main {
+      min-width: 0;
+    }
+    #app-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    #app-content {
+      min-width: 0;
+      padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
+    .layout-content {
+      min-width: 0;
+    }
+    .layout-content > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .el-card {
+      min-width: 0;
+    }
+    .el-card__header,
+    .el-card__body {
+      padding: 16px;
+    }
+    .el-form:not(.el-form--inline) .el-form-item {
+      display: block;
+      .el-form-item__label {
+        justify-content: flex-start;
+        width: auto !important;
+        height: auto;
+        line-height: 24px;
+        padding-bottom: 6px;
+      }
+      .el-form-item__content {
+        min-width: 0;
+        margin-left: 0 !important;
+      }
+    }
+    .el-form--inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .el-form--inline .el-form-item {
+      margin: 0;
+      max-width: 100%;
+    }
+    .el-input__inner,
+    .el-textarea__inner,
+    .el-select__input {
+      font-size: 16px;
+    }
+    .el-input__wrapper,
+    .el-select__wrapper {
+      min-height: 42px;
+    }
+    .el-button {
+      min-height: 40px;
+    }
+    .el-table {
+      max-width: 100%;
+    }
+    .el-table .el-button {
+      min-height: 36px;
+    }
+    .el-pagination {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      white-space: normal;
+    }
+    .el-pagination__sizes,
+    .el-pagination__jump {
+      display: none;
+    }
+    .el-tabs__item {
+      padding: 0 14px;
+    }
+    .page-header,
+    .page-bar,
+    .page-title,
+    .card-header,
+    .actions-bar {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .page-bar > *,
+    .page-title > *,
+    .card-header > * {
+      min-width: 0;
+    }
+    .page-bar .actions,
+    .page-title .actions,
+    .card-header .actions {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .page-header h1,
+    .page-title h1 {
+      font-size: 22px;
+    }
+    .model-hub-container,
+    .training-page,
+    .dataset-page,
+    .inference-page {
+      padding: 0;
+      min-height: auto;
+    }
+    .model-hub-container .models-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .model-hub-container .actions-bar {
+      align-items: stretch;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+    .model-hub-container .actions-left,
+    .model-hub-container .actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .model-hub-container .btn-outline {
+      min-height: 44px;
+      padding: 10px 12px;
+    }
+    .model-hub-container .search-input {
+      width: 100%;
+      min-width: 0;
+    }
+    .debug-page .page-bar,
+    .monitor-page .page-bar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .debug-page .debug-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .debug-page .panel {
+      padding: 14px;
+    }
+    .report-panel .report-actions {
+      gap: 8px;
+    }
+    .report-panel .el-descriptions__cell {
+      overflow-wrap: anywhere;
+    }
+    .report-panel pre {
+      font-size: 12px;
+    }
+    .annotation-page {
+      height: auto;
+      min-height: 100dvh;
+    }
+    .annotation-page .toolbar {
+      padding: 10px;
+    }
+    .annotation-page .toolbar-left,
+    .annotation-page .toolbar-center,
+    .annotation-page .toolbar-right {
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .annotation-page .toolbar .el-button {
+      margin: 0;
+    }
+    .annotation-page .main-content {
+      overflow: visible;
+    }
+    .annotation-page .sidebar {
+      height: auto;
+      max-height: 220px;
+      flex: none;
+    }
+    .annotation-page .canvas-area {
+      flex: none;
+      min-height: 340px;
+      height: 55dvh;
+    }
+    .annotation-page .properties-panel {
+      height: auto;
+      min-height: 200px;
+      flex: none;
+    }
+    .annotation-page .delete-image-btn {
+      opacity: 1;
+    }
+  }
+
+  // 弹窗挂载在body中，需在布局作用域外处理；保留图片预览和抽屉各自的布局。
+  .el-dialog {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px));
+    margin: max(12px, env(safe-area-inset-top, 0px)) auto !important;
+    overflow: auto;
+    --el-dialog-padding-primary: 14px;
+  }
+  .el-dialog .el-form-item {
+    display: block;
+  }
+  .el-dialog .el-form-item__label {
+    width: auto !important;
+    float: none;
+    height: auto;
+    line-height: 24px;
+  }
+  .el-dialog .el-form-item__content {
+    margin-left: 0 !important;
+    min-width: 0;
+  }
+  .el-dialog .el-input__inner,
+  .el-dialog .el-textarea__inner {
+    font-size: 16px;
+  }
+  .el-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .el-dialog__footer .el-button {
+    margin: 0;
+    min-height: 42px;
+  }
+  .el-dialog .el-descriptions {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .el-message {
+    max-width: calc(100vw - 24px);
+  }
+  .el-select__popper {
+    max-width: calc(100vw - 24px);
+  }
+  .el-message-box {
+    width: calc(100vw - 32px);
+    max-width: 420px;
+  }
+}
